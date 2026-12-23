@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: local, POSTGRES_DB: blinko }
+  app:
+    build: .
+    depends_on: [db]
+    restart: on-failure
+    environment:
+      DATABASE_URL: postgresql://postgres:local@db:5432/blinko
+      NEXTAUTH_SECRET: local-preview-only-secret-0123456789abcdef
+    ports: ["8080:1111"]
