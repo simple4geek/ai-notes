@@ -14,6 +14,8 @@ const required = [
   // No "new upstream version" prompts: point the release checks at a closed local port.
   [/server\/index\.js$/, /https:\/\/api\.github\.com\/repos\/blinko-space\/blinko\/releases\/latest/g, 'http://127.0.0.1:9/'],
   [/server\/index\.js$/, /https:\/\/hub\.docker\.com\/v2\/repositories\/blinkospace\/blinko\/tags/g, 'http://127.0.0.1:9/'],
+  // Upstream bug: the public share list and RSS feed include notes that are in the Recycle Bin.
+  [/server\/index\.js$/, /isShare:!0,sharePassword:"",OR:/g, 'isShare:!0,isRecycle:!1,sharePassword:"",OR:'],
 ];
 const hits = required.map(() => 0);
 
