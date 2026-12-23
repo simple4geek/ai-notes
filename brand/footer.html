@@ -1,0 +1,16 @@
+<footer id="pidz-footer">
+<a href="http://www.indexation.ca">services web</a> avec ❤️ par <a href="https://www.pidz.top/share" target="_blank">PIDZ</a>, <a href="http://www.indexation.com/">référence depuis 1999!</a>
+</footer>
+<style>
+  /* Reserve a strip at the bottom so the footer never covers the app. */
+  :root { --pidz-footer: 28px; }
+  html, body { height: 100%; margin: 0; }
+  body { overflow: hidden; }
+  #root { height: calc(100dvh - var(--pidz-footer)); overflow: auto; transform: translateZ(0); }
+  #root .h-screen, #root .min-h-screen { height: calc(100dvh - var(--pidz-footer)) !important; min-height: 0 !important; }
+  #root .h-\[100vh\], #root .h-\[100dvh\], #root .h-mobile-full { height: calc(100dvh - var(--pidz-footer)) !important; }
+  #pidz-footer { position: fixed; inset: auto 0 0 0; height: var(--pidz-footer); line-height: var(--pidz-footer); z-index: 40; text-align: center; font: 12px/28px system-ui, sans-serif; color: #6b7280; background: #fff; border-top: 1px solid #e5e7eb; }
+  #pidz-footer a { color: #312e81; }
+  .dark #pidz-footer { background: #000; color: #9ca3af; border-color: #27272a; }
+  .dark #pidz-footer a { color: #c4b5fd; }
+</style>

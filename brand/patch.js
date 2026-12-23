@@ -54,6 +54,13 @@ for (const file of walk('/brand/public')) {
   changed.add(target);
 }
 
+// Footer on every page (all routes are served by this one HTML file).
+const indexPath = path.join(pub, 'index.html');
+const html = fs.readFileSync(indexPath, 'utf8');
+if (!html.includes('</body>')) throw new Error('No </body> in index.html');
+fs.writeFileSync(indexPath, html.replace('</body>', () => fs.readFileSync('/brand/footer.html', 'utf8') + '</body>'));
+changed.add(indexPath);
+
 // Browsers that already visited keep the old files unless the service worker sees new revisions.
 const swPath = path.join(pub, 'sw.js');
 let bumped = 0;
